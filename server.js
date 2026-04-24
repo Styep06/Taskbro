@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+require("dotenv").config(); // ✅ load env
 
 const app = express();
 
@@ -9,8 +10,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 
-// MongoDB Atlas Connection
-mongoose.connect("mongodb+srv://admin:admin@shopdb-project.qrwcugn.mongodb.net/taskManagerDB?retryWrites=true&w=majority")
+// ✅ MongoDB Atlas Connection
+mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log("✅ MongoDB Atlas Connected"))
 .catch(err => console.log("❌ Connection Error:", err));
 
@@ -20,11 +21,12 @@ app.use("/tasks", taskRoutes);
 
 // Root route
 app.get("/", (req, res) => {
-  res.send("🚀 Smart Task Manager Running");
+  res.send("🚀 TaskBro API Running");
 });
 
-// Start server
-const PORT = 3000;
+// ✅ PORT FIX FOR RENDER
+const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
   console.log(`🔥 Server running on http://localhost:${PORT}`);
 });
